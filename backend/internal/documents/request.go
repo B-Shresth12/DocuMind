@@ -2,7 +2,6 @@ package documents
 
 import (
 	"errors"
-	"fmt"
 	"path/filepath"
 	"strings"
 
@@ -10,11 +9,11 @@ import (
 )
 
 const (
-	MaxDocumentSize   = 20 << 20 //20MB
+	MaxDocumentSize   = 20 << 20 // 20 MiB
 	MaxFilenameLength = 255
 )
 
-var AllowedExtensions = map[string]bool{
+var allowedExtensions = map[string]bool{
 	".pdf":  true,
 	".docx": true,
 	".txt":  true,
@@ -27,6 +26,7 @@ type UploadedDocumentRequest struct {
 	WorkspaceID uuid.UUID
 	Filename    string
 	Size        int64
+	MimeType    string
 }
 
 func (r *UploadedDocumentRequest) Validate() error {
@@ -34,23 +34,27 @@ func (r *UploadedDocumentRequest) Validate() error {
 		return errors.New("workspace ID is required")
 	}
 
-	r.Filename = strings.TrimSpace(r.Filename)
+	r.Filename = strings.TrimSpace(filepath.Base(r.Filename))
 
-	if r.Filename == "" {
-		return errors.New("Filename is required")
+	if r.Filename == "" || r.Filename == "." {
+		return errors.New("filename is required")
 	}
 
 	if len(r.Filename) > MaxFilenameLength {
-		return errors.New(fmt.Sprintf("filename must not exceed %v characters", MaxFilenameLength))
+		return errors.New("filename must not exceed 255 characters")
 	}
 
 	if r.Size <= 0 {
 		return errors.New("file cannot be empty")
 	}
 
-	ext := strings.ToLower(filepath.Ext(r.Filename))
+	if r.Size > MaxDocumentSize {
+		return errors.New("file size exceeds the 20 MB limit")
+	}
 
-	if !AllowedExtensions[ext] {
+	extension := strings.ToLower(filepath.Ext(r.Filename))
+
+	if !allowedExtensions[extension] {
 		return errors.New("unsupported file format")
 	}
 

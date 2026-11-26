@@ -12,6 +12,7 @@ import (
 	"github.com/B-Shresth12/DocuMind/backend/internal/config"
 	"github.com/B-Shresth12/DocuMind/backend/internal/database"
 	"github.com/B-Shresth12/DocuMind/backend/internal/router"
+	"github.com/B-Shresth12/DocuMind/backend/internal/storage"
 	"github.com/gin-gonic/gin"
 )
 
@@ -50,7 +51,13 @@ func New(ctx context.Context, cfg *config.Config) (*App, error) {
 		return nil, fmt.Errorf("database migration: %w", err)
 	}
 
-	provider := &router.RouterProvider{DB: db, AppEnv: cfg.AppEnv}
+	storageProvider, err := storage.NewStorage(*cfg)
+	if err != nil {
+		_ = sqlDB.Close()
+		return nil, fmt.Errorf("storage initialization: %w", err)
+	}
+
+	provider := &router.RouterProvider{DB: db, Storage: storageProvider, AppEnv: cfg.AppEnv}
 
 	handler, err := provider.Register()
 	if err != nil {
