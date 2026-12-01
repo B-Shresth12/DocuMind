@@ -7,6 +7,7 @@ import (
 
 	"github.com/B-Shresth12/DocuMind/backend/internal/auth"
 	"github.com/B-Shresth12/DocuMind/backend/internal/documents"
+	"github.com/B-Shresth12/DocuMind/backend/internal/jobs"
 	"github.com/B-Shresth12/DocuMind/backend/internal/middleware"
 	"github.com/B-Shresth12/DocuMind/backend/internal/storage"
 	"github.com/B-Shresth12/DocuMind/backend/internal/workspaces"
@@ -78,6 +79,11 @@ func (p *RouterProvider) Register() (*gin.Engine, error) {
 	auth.RegisterRoutes(api, p.DB, p.AppEnv, authMiddleware.RequireAuth())
 	workspaces.RegisterRoutes(api, p.DB, authMiddleware.RequireAuth())
 	documents.RegisterRoutes(api, p.DB, p.Storage, authMiddleware.RequireAuth())
+	jobs.RegisterRoutes(
+		api,
+		p.DB,
+		authMiddleware.RequireAuth(),
+	)
 
 	return engine, nil
 }

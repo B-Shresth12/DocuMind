@@ -6,8 +6,10 @@ import (
 	"github.com/B-Shresth12/DocuMind/backend/constants"
 	"github.com/B-Shresth12/DocuMind/backend/internal/auth"
 	"github.com/B-Shresth12/DocuMind/backend/internal/documents"
+	"github.com/B-Shresth12/DocuMind/backend/internal/jobs"
 	"github.com/B-Shresth12/DocuMind/backend/internal/users"
 	"github.com/B-Shresth12/DocuMind/backend/internal/workspaces"
+
 	"gorm.io/gorm"
 )
 
@@ -20,6 +22,7 @@ func Migrate(db *gorm.DB) error {
 		&workspaces.WorkspaceMember{},
 		&auth.Session{},
 		&documents.Document{},
+		&jobs.DocumentJob{},
 	); err != nil {
 		fmt.Printf("%sMigration failed%s\n", constants.ColorRed, constants.ColorReset)
 		return fmt.Errorf("run database migrations: %w", err)
