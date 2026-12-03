@@ -24,17 +24,33 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1f\x64ocumind/ai/v1/ai_service.proto\x12\x0e\x64ocumind.ai.v1\"\x14\n\x12HealthCheckRequest\"G\n\x13HealthCheckResponse\x12\x0e\n\x06status\x18\x01 \x01(\t\x12\x0f\n\x07service\x18\x02 \x01(\t\x12\x0f\n\x07version\x18\x03 \x01(\t2c\n\tAIService\x12V\n\x0bHealthCheck\x12\".documind.ai.v1.HealthCheckRequest\x1a#.documind.ai.v1.HealthCheckResponseb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1f\x64ocumind/ai/v1/ai_service.proto\x12\x0e\x64ocumind.ai.v1\"\x14\n\x12HealthCheckRequest\"G\n\x13HealthCheckResponse\x12\x0e\n\x06status\x18\x01 \x01(\t\x12\x0f\n\x07service\x18\x02 \x01(\t\x12\x0f\n\x07version\x18\x03 \x01(\t\"\xa4\x01\n\x16ProcessDocumentRequest\x12\x13\n\x0b\x64ocument_id\x18\x01 \x01(\t\x12\x13\n\x0bstorage_key\x18\x02 \x01(\t\x12\x19\n\x11original_filename\x18\x03 \x01(\t\x12\x11\n\tmime_type\x18\x04 \x01(\t\x12\x32\n\x07options\x18\x05 \x01(\x0b\x32!.documind.ai.v1.ProcessingOptions\"M\n\x11ProcessingOptions\x12\x12\n\nenable_ocr\x18\x01 \x01(\x08\x12$\n\x1c\x65nable_structured_extraction\x18\x02 \x01(\x08\"l\n\x17ProcessDocumentResponse\x12\x0e\n\x06job_id\x18\x01 \x01(\t\x12\x30\n\x06status\x18\x02 \x01(\x0e\x32 .documind.ai.v1.ProcessingStatus\x12\x0f\n\x07message\x18\x03 \x01(\t\",\n\x1aGetProcessingStatusRequest\x12\x0e\n\x06job_id\x18\x01 \x01(\t\"\x85\x01\n\x1bGetProcessingStatusResponse\x12\x0e\n\x06job_id\x18\x01 \x01(\t\x12\x13\n\x0b\x64ocument_id\x18\x02 \x01(\t\x12\x30\n\x06status\x18\x03 \x01(\x0e\x32 .documind.ai.v1.ProcessingStatus\x12\x0f\n\x07message\x18\x04 \x01(\t\")\n\x17\x43\x61ncelProcessingRequest\x12\x0e\n\x06job_id\x18\x01 \x01(\t\"N\n\x18\x43\x61ncelProcessingResponse\x12\x0e\n\x06job_id\x18\x01 \x01(\t\x12\x11\n\tcancelled\x18\x02 \x01(\x08\x12\x0f\n\x07message\x18\x03 \x01(\t*\xd5\x01\n\x10ProcessingStatus\x12!\n\x1dPROCESSING_STATUS_UNSPECIFIED\x10\x00\x12\x1c\n\x18PROCESSING_STATUS_QUEUED\x10\x01\x12 \n\x1cPROCESSING_STATUS_PROCESSING\x10\x02\x12\x1f\n\x1bPROCESSING_STATUS_COMPLETED\x10\x03\x12\x1c\n\x18PROCESSING_STATUS_FAILED\x10\x04\x12\x1f\n\x1bPROCESSING_STATUS_CANCELLED\x10\x05\x32\x9e\x03\n\tAIService\x12V\n\x0bHealthCheck\x12\".documind.ai.v1.HealthCheckRequest\x1a#.documind.ai.v1.HealthCheckResponse\x12\x62\n\x0fProcessDocument\x12&.documind.ai.v1.ProcessDocumentRequest\x1a\'.documind.ai.v1.ProcessDocumentResponse\x12n\n\x13GetProcessingStatus\x12*.documind.ai.v1.GetProcessingStatusRequest\x1a+.documind.ai.v1.GetProcessingStatusResponse\x12\x65\n\x10\x43\x61ncelProcessing\x12\'.documind.ai.v1.CancelProcessingRequest\x1a(.documind.ai.v1.CancelProcessingResponseb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'documind.ai.v1.ai_service_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
+  _globals['_PROCESSINGSTATUS']._serialized_start=808
+  _globals['_PROCESSINGSTATUS']._serialized_end=1021
   _globals['_HEALTHCHECKREQUEST']._serialized_start=51
   _globals['_HEALTHCHECKREQUEST']._serialized_end=71
   _globals['_HEALTHCHECKRESPONSE']._serialized_start=73
   _globals['_HEALTHCHECKRESPONSE']._serialized_end=144
-  _globals['_AISERVICE']._serialized_start=146
-  _globals['_AISERVICE']._serialized_end=245
+  _globals['_PROCESSDOCUMENTREQUEST']._serialized_start=147
+  _globals['_PROCESSDOCUMENTREQUEST']._serialized_end=311
+  _globals['_PROCESSINGOPTIONS']._serialized_start=313
+  _globals['_PROCESSINGOPTIONS']._serialized_end=390
+  _globals['_PROCESSDOCUMENTRESPONSE']._serialized_start=392
+  _globals['_PROCESSDOCUMENTRESPONSE']._serialized_end=500
+  _globals['_GETPROCESSINGSTATUSREQUEST']._serialized_start=502
+  _globals['_GETPROCESSINGSTATUSREQUEST']._serialized_end=546
+  _globals['_GETPROCESSINGSTATUSRESPONSE']._serialized_start=549
+  _globals['_GETPROCESSINGSTATUSRESPONSE']._serialized_end=682
+  _globals['_CANCELPROCESSINGREQUEST']._serialized_start=684
+  _globals['_CANCELPROCESSINGREQUEST']._serialized_end=725
+  _globals['_CANCELPROCESSINGRESPONSE']._serialized_start=727
+  _globals['_CANCELPROCESSINGRESPONSE']._serialized_end=805
+  _globals['_AISERVICE']._serialized_start=1024
+  _globals['_AISERVICE']._serialized_end=1438
 # @@protoc_insertion_point(module_scope)

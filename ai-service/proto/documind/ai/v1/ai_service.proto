@@ -6,6 +6,15 @@ package documind.ai.v1;
 service AIService {
     rpc HealthCheck(HealthCheckRequest)
         returns (HealthCheckResponse);
+
+    rpc ProcessDocument(ProcessDocumentRequest)
+        returns (ProcessDocumentResponse);
+
+    rpc GetProcessingStatus(GetProcessingStatusRequest)
+        returns (GetProcessingStatusResponse);
+
+    rpc CancelProcessing(CancelProcessingRequest)
+        returns (CancelProcessingResponse);
 }
 
 message HealthCheckRequest {
@@ -15,4 +24,56 @@ message HealthCheckResponse {
     string status = 1;
     string service = 2;
     string version = 3;
+}
+
+//Document Processing
+
+message ProcessDocumentRequest{
+    string document_id = 1;
+    string storage_key = 2;
+    string original_filename = 3;
+    string mime_type = 4;
+
+    ProcessingOptions options = 5;
+}
+
+message ProcessingOptions{
+    bool enable_ocr = 1;
+    bool enable_structured_extraction=2;
+}
+
+message ProcessDocumentResponse {
+    string job_id = 1;
+    ProcessingStatus status = 2;
+    string message = 3;
+}
+
+enum ProcessingStatus{
+    PROCESSING_STATUS_UNSPECIFIED = 0;
+    PROCESSING_STATUS_QUEUED = 1;
+    PROCESSING_STATUS_PROCESSING = 2;
+    PROCESSING_STATUS_COMPLETED = 3;
+    PROCESSING_STATUS_FAILED = 4;
+    PROCESSING_STATUS_CANCELLED = 5;
+}
+
+message GetProcessingStatusRequest {
+    string job_id = 1;
+}
+
+message GetProcessingStatusResponse {
+    string job_id = 1;
+    string document_id = 2;
+    ProcessingStatus status = 3;
+    string message = 4;
+}
+
+message CancelProcessingRequest{
+    string job_id = 1;
+}
+
+message CancelProcessingResponse{
+    string job_id = 1;
+    bool cancelled = 2;
+    string message = 3;
 }

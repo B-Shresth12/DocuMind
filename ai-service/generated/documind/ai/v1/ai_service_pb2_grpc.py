@@ -46,12 +46,48 @@ class AIServiceStub:
             response_deserializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.HealthCheckResponse.FromString,
             _registered_method=True,
         )
+        self.ProcessDocument = channel.unary_unary(
+            "/documind.ai.v1.AIService/ProcessDocument",
+            request_serializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.ProcessDocumentRequest.SerializeToString,
+            response_deserializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.ProcessDocumentResponse.FromString,
+            _registered_method=True,
+        )
+        self.GetProcessingStatus = channel.unary_unary(
+            "/documind.ai.v1.AIService/GetProcessingStatus",
+            request_serializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.GetProcessingStatusRequest.SerializeToString,
+            response_deserializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.GetProcessingStatusResponse.FromString,
+            _registered_method=True,
+        )
+        self.CancelProcessing = channel.unary_unary(
+            "/documind.ai.v1.AIService/CancelProcessing",
+            request_serializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.CancelProcessingRequest.SerializeToString,
+            response_deserializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.CancelProcessingResponse.FromString,
+            _registered_method=True,
+        )
 
 
 class AIServiceServicer:
     """Missing associated documentation comment in .proto file."""
 
     def HealthCheck(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details("Method not implemented!")
+        raise NotImplementedError("Method not implemented!")
+
+    def ProcessDocument(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details("Method not implemented!")
+        raise NotImplementedError("Method not implemented!")
+
+    def GetProcessingStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details("Method not implemented!")
+        raise NotImplementedError("Method not implemented!")
+
+    def CancelProcessing(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details("Method not implemented!")
@@ -64,6 +100,21 @@ def add_AIServiceServicer_to_server(servicer, server):
             servicer.HealthCheck,
             request_deserializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.HealthCheckRequest.FromString,
             response_serializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.HealthCheckResponse.SerializeToString,
+        ),
+        "ProcessDocument": grpc.unary_unary_rpc_method_handler(
+            servicer.ProcessDocument,
+            request_deserializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.ProcessDocumentRequest.FromString,
+            response_serializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.ProcessDocumentResponse.SerializeToString,
+        ),
+        "GetProcessingStatus": grpc.unary_unary_rpc_method_handler(
+            servicer.GetProcessingStatus,
+            request_deserializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.GetProcessingStatusRequest.FromString,
+            response_serializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.GetProcessingStatusResponse.SerializeToString,
+        ),
+        "CancelProcessing": grpc.unary_unary_rpc_method_handler(
+            servicer.CancelProcessing,
+            request_deserializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.CancelProcessingRequest.FromString,
+            response_serializer=documind_dot_ai_dot_v1_dot_ai__service__pb2.CancelProcessingResponse.SerializeToString,
         ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -98,6 +149,96 @@ class AIService:
             "/documind.ai.v1.AIService/HealthCheck",
             documind_dot_ai_dot_v1_dot_ai__service__pb2.HealthCheckRequest.SerializeToString,
             documind_dot_ai_dot_v1_dot_ai__service__pb2.HealthCheckResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True,
+        )
+
+    @staticmethod
+    def ProcessDocument(
+        request,
+        target,
+        options=(),
+        channel_credentials=None,
+        call_credentials=None,
+        insecure=False,
+        compression=None,
+        wait_for_ready=None,
+        timeout=None,
+        metadata=None,
+    ):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            "/documind.ai.v1.AIService/ProcessDocument",
+            documind_dot_ai_dot_v1_dot_ai__service__pb2.ProcessDocumentRequest.SerializeToString,
+            documind_dot_ai_dot_v1_dot_ai__service__pb2.ProcessDocumentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True,
+        )
+
+    @staticmethod
+    def GetProcessingStatus(
+        request,
+        target,
+        options=(),
+        channel_credentials=None,
+        call_credentials=None,
+        insecure=False,
+        compression=None,
+        wait_for_ready=None,
+        timeout=None,
+        metadata=None,
+    ):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            "/documind.ai.v1.AIService/GetProcessingStatus",
+            documind_dot_ai_dot_v1_dot_ai__service__pb2.GetProcessingStatusRequest.SerializeToString,
+            documind_dot_ai_dot_v1_dot_ai__service__pb2.GetProcessingStatusResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True,
+        )
+
+    @staticmethod
+    def CancelProcessing(
+        request,
+        target,
+        options=(),
+        channel_credentials=None,
+        call_credentials=None,
+        insecure=False,
+        compression=None,
+        wait_for_ready=None,
+        timeout=None,
+        metadata=None,
+    ):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            "/documind.ai.v1.AIService/CancelProcessing",
+            documind_dot_ai_dot_v1_dot_ai__service__pb2.CancelProcessingRequest.SerializeToString,
+            documind_dot_ai_dot_v1_dot_ai__service__pb2.CancelProcessingResponse.FromString,
             options,
             channel_credentials,
             insecure,
