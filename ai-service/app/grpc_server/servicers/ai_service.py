@@ -102,7 +102,6 @@ class AIServiceServicer(ai_service_pb2_grpc.AIServiceServicer):
                 cancelled=False,
                 message="Job cannot be cancelled because it is no longer queued.",
             )
-        print("test")
 
         return ai_service_pb2.CancelProcessingResponse(
             job_id=request.job_id,
